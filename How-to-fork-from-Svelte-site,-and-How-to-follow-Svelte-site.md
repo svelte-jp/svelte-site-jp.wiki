@@ -78,20 +78,20 @@ Svelteのドキュメントが変更された場合の通知(RSSなど)などは
 git clone https://github.com/tomoam/svelte-site-jp.git
 cd ./svelte-site-jp
 
-# upstreamにsveltejs/svelteを追加
-git remote add upstream https://github.com/sveltejs/svelte.git 
-git fetch upstream
+# sveltejs/svelteをsveltejsという名前でremoteに追加
+git remote add sveltejs https://github.com/sveltejs/svelte.git 
+git fetch sveltejs
 
-# upsgreamのmasterを`upstream-master`という名前でブランチを作成
-git checkout -b upstream-master upstream/master  
+# sveltejsのmasterを`sveltejs-master`という名前でブランチを作成
+git checkout -b sveltejs-master sveltejs/master  
 
-# subtree splitでupstream-masterからsiteのみのブランチを`upstream-site`という名前で作成
-git subtree split --prefix=site -b upstream-site 
-git checkout upstream-site
+# subtree splitでsveltejs-masterからsiteのみのブランチを`sveltejs-site`という名前で作成
+git subtree split --prefix=site -b sveltejs-site 
+git checkout sveltejs-site
 
-# ブランチをmasterに戻し、upstream-siteからマージ
+# ブランチをmasterに戻し、sveltejs-siteからマージ
 git checkout master
-git merge upstream-site
+git merge sveltejs-site
 
 ```
 
