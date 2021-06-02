@@ -89,8 +89,9 @@ git checkout -b sveltejs-master sveltejs/master
 git subtree split --prefix=site -b sveltejs-site 
 git checkout sveltejs-site
 
-# ブランチをmasterに戻し、sveltejs-siteからマージ
+# ブランチをmasterに戻し、masterからPR用のbranchを作成し、sveltejs-siteからマージ
 git checkout master
+git checkout -b update-to-xxx
 git merge sveltejs-site
 
 ```
